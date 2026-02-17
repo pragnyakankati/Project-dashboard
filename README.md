@@ -1,36 +1,300 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📊 Project Dashboard
 
-## Getting Started
+A full-stack **Project Management Analytics Dashboard** built for **human annotation workflows and billing analysis**.
 
-First, run the development server:
+This application enables organizations to track clients, projects, annotators, tasks, files, segments, and billing metrics in a centralized, data-driven interface. It provides real-time analytics, dynamic filtering, and aggregation-based reporting powered by MongoDB.
+
+Designed using **Next.js App Router** and **MongoDB**, this project demonstrates practical full-stack architecture, API design, database aggregation, and scalable state-driven UI updates.
+
+---
+
+## 🚀 Project Overview
+
+**Project Dashboard** is built for annotation-driven environments where:
+
+- Tasks are assigned to annotators
+- Projects belong to clients
+- Work is measured in segments and files
+- Billing depends on completion and productivity metrics
+
+The dashboard provides:
+
+- Operational performance tracking
+- Client-wise and project-wise analytics
+- Annotator productivity insights
+- Billing analysis derived from task-level data
+- Real-time filtering and search capabilities
+
+All analytics are powered by MongoDB aggregation pipelines and exposed through REST-style API routes.
+
+---
+
+## ✨ Key Features
+
+### 📈 Summary Metrics
+- Total Tasks
+- Total Segments
+- Completion Rate
+- Active Users
+
+### 🔎 Dynamic Filtering
+- Month
+- Client
+- Project
+- User
+- Status
+- Task Type
+- Search (case-insensitive)
+
+Filters dynamically update:
+- Summary cards
+- Tables
+- Charts
+- Billing view
+
+### 📊 Multiple Data Views
+- **Tasks View** – Task-level insights
+- **Files View** – File-level tracking
+- **Billing View** – Aggregated monthly billing analytics
+
+### 📉 Dynamic Charts
+Charts update automatically when filters change.
+
+### 🧠 MongoDB Aggregation Backend
+- `$match` filtering
+- `$lookup` joins
+- `$group` aggregations
+- Completion rate computation
+- Dynamic query building
+
+---
+
+## 🛠 Tech Stack
+
+| Layer        | Technology |
+|--------------|------------|
+| Frontend     | Next.js (App Router) |
+| Language     | JavaScript |
+| Backend      | Next.js API Route Handlers |
+| Database     | MongoDB (Local Instance) |
+| Architecture | Modular File-Based Structure |
+
+---
+
+## 📂 Folder Structure
+
+```
+project-dashboard/
+│
+├── app/
+│   ├── api/
+│   │   ├── analytics/route.js
+│   │   ├── billing/route.js
+│   │   └── filters/route.js
+│   │
+│   ├── page.js
+│   ├── globals.css
+│   │
+│   ├── components/
+│   │   ├── Dashboard.js
+│   │   ├── SummaryCards.js
+│   │   ├── Filters.js
+│   │   ├── DataTable.js
+│   │   └── ChartsView.js
+│
+├── lib/
+│   └── mongodb.js
+│
+└── README.md
+```
+
+### Folder Explanation
+
+- **app/api/** — Backend API route handlers
+- **analytics/route.js** — Task analytics and summary calculations
+- **billing/route.js** — Monthly billing aggregations
+- **filters/route.js** — Distinct filter option provider
+- **components/** — Modular UI components
+- **lib/mongodb.js** — MongoDB connection setup
+
+---
+
+## ⚙️ Installation & Setup
+
+### 🔹 Prerequisites
+
+- Node.js (v18 or higher recommended)
+- MongoDB installed locally and running
+
+---
+
+### 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/your-username/project-dashboard.git
+cd project-dashboard
+```
+
+---
+
+### 2️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 3️⃣ Configure Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```
+MONGODB_URI=mongodb://127.0.0.1:27017
+MONGODB_DB=projectDashboard
+```
+
+---
+
+### 4️⃣ MongoDB Connection Setup
+
+`lib/mongodb.js`:
+
+```javascript
+import { MongoClient } from "mongodb";
+
+const uri = process.env.MONGODB_URI;
+const client = new MongoClient(uri);
+
+const clientPromise = client.connect();
+
+export default clientPromise;
+```
+
+---
+
+### 5️⃣ Start Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🔌 API Endpoints
 
-To learn more about Next.js, take a look at the following resources:
+### 📊 `/api/analytics`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Purpose:**  
+Returns task-level analytics and summary metrics.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Handles:**
+- Dynamic filtering
+- MongoDB joins
+- Completion rate calculations
+- Active user counts
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 💰 `/api/billing`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Purpose:**  
+Returns billing aggregation grouped by:
+- Month
+- Client
+- Project
+
+**Calculates:**
+- Total tasks
+- Total segments
+- Completed segments
+- File counts
+
+---
+
+### 🔎 `/api/filters`
+
+**Purpose:**  
+Provides distinct values for:
+- Clients
+- Projects
+- Users
+- Status
+- Task Types
+- Months
+
+Used to populate dynamic dropdown filters.
+
+---
+
+## 📊 Dashboard Functionality
+
+### 🔄 Dynamic Data Flow
+
+1. User selects filters
+2. State updates in Dashboard
+3. API request is triggered
+4. MongoDB aggregation executes
+5. UI updates without page reload
+
+Ensures:
+- Real-time updates
+- Centralized state management
+- Consistent cross-view data
+
+---
+
+### 💰 Billing Logic (Conceptual)
+
+Billing data is generated by:
+
+- Filtering tasks
+- Joining project information
+- Grouping by month + client + project
+- Summing tasks, segments, and files
+- Computing completion metrics
+
+This design supports future invoice automation and rate-based billing extensions.
+
+---
+
+
+## 🔮 Future Improvements
+
+- 👥 Role-based access control
+- 📤 CSV / Excel export
+- 📄 Invoice generation
+- ⚡ MongoDB indexing optimization
+- 📊 Advanced charts (Recharts / Chart.js)
+- 🌙 Dark mode
+- 📄 Pagination
+- 🔄 Server-side Sorting
+
+---
+
+## 🤝 Contribution
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit changes
+4. Open a Pull Request
+
+---
+
+## 👨‍💻 Author
+
+Built as a full-stack analytics solution using Next.js and MongoDB, focused on real-world annotation workflow tracking and billing analysis.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
